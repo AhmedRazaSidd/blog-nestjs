@@ -1,0 +1,17 @@
+-- 1. Schema usage + create
+GRANT USAGE, CREATE ON SCHEMA public TO devuser;
+
+-- 2. All privileges on existing tables
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO devuser;
+
+-- 3. All privileges on existing sequences
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO devuser;
+
+-- 4. All privileges on existing functions
+GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO devuser;
+
+-- 5. Default privileges for future tables
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO devuser;
+
+-- 6. Default privileges for future sequences
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO devuser;
