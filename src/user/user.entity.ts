@@ -1,12 +1,12 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-
+import { BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import * as bycrypt from 'bcrypt'
 @Entity({ name: 'users' })
 export class UserEntity {
   @PrimaryGeneratedColumn('increment')
   id: number;
 
   @Column()
-  name: string;
+  username: string;
 
   @Column()
   email: string;
@@ -19,4 +19,13 @@ export class UserEntity {
 
   @Column()
   password: string;
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  async hasPassword(){
+    if (this.password) {
+        const salt = await bycrypt.genSalt(10);
+        this.password = await bycrypt.hash(this.password, salt);
+    }
+  }
 }
