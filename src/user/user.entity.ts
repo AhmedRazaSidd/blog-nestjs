@@ -22,7 +22,7 @@ export class UserEntity {
 
   @BeforeInsert()
   @BeforeUpdate()
-  async hasPassword(){
+  async hashPassword(){
     if (this.password) {
         const salt = await bycrypt.genSalt(10);
         this.password = await bycrypt.hash(this.password, salt);
