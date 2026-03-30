@@ -1,9 +1,9 @@
 import {
   Body,
   Controller,
-  HttpException,
-  HttpStatus,
+  Get,
   Post,
+  Req,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
@@ -11,41 +11,29 @@ import { UserService } from '@/user/user.service';
 import { CreateUserDto } from '@/user/dto/createUser.dto';
 import { IUserResponse } from '@/user/types/userResponse.interface';
 import { LoginDto } from '@/user/dto/loginUser.dto';
-import { compare } from 'bcrypt';
+import type { AuthRequest } from '@/types/expressRequest.interface';
 
-@Controller('users')
+@Controller()
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Post()
+  @Post('users')
   @UsePipes(new ValidationPipe())
   async createUser(@Body('user') createUserDto: CreateUserDto): Promise<any> {
     return await this.userService.createUser(createUserDto);
   }
 
-  @Post('login')
+  @Post('users/login')
   @UsePipes(new ValidationPipe())
   async loginUser(
     @Body('user') loginUserDto: LoginDto,
   ): Promise<IUserResponse> {
     const user = await this.userService.loginUser(loginUserDto);
-    if (!user) {
-      throw new HttpException(
-        'Wrong email or password',
-        HttpStatus.UNAUTHORIZED,
-      );
-    }
-
-    const isPasswordValid = await compare(loginUserDto.password, user.password);
-    if (!isPasswordValid) {
-      throw new HttpException(
-        'Wrong email or password',
-        HttpStatus.UNAUTHORIZED,
-      );
-    }
-
-    delete user.password;
-
     return await this.userService.generateUserResponse(user);
+  }
+
+  @Get('user')
+  async getCurrentUser(@Req() request: AuthRequest): Promise<IUserResponse> {
+    return this.userService.generateUserResponse(request.user);
   }
 }
