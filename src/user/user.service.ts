@@ -90,9 +90,6 @@ export class UserService {
     return generatedToken;
   }
   generateUserResponse(user: UserEntity): IUserResponse {
-    if (!user.id) {
-      throw new HttpException('User data is missing', HttpStatus.BAD_REQUEST);
-    }
     return {
       user: {
         ...user,

@@ -4,6 +4,7 @@ import {
   Get,
   Post,
   Req,
+  UseGuards,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
@@ -13,6 +14,7 @@ import { IUserResponse } from '@/user/types/userResponse.interface';
 import { LoginDto } from '@/user/dto/loginUser.dto';
 import type { AuthRequest } from '@/types/expressRequest.interface';
 import { User } from '@/user/decorators/user.decorators';
+import { AuthGuard } from '@/user/guards/auth.guard';
 
 @Controller()
 export class UserController {
@@ -34,7 +36,8 @@ export class UserController {
   }
 
   @Get('user')
-  async getCurrentUser(@User() user: any): Promise<IUserResponse> {
-    return this.userService.generateUserResponse(user);
+  @UseGuards(AuthGuard)
+  async getCurrentUser(@User() user): Promise<IUserResponse> {
+    return await this.userService.generateUserResponse(user);
   }
 }
