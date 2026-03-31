@@ -7,6 +7,7 @@ import { IUserResponse } from '@/user/types/userResponse.interface';
 import { sign, verify } from 'jsonwebtoken';
 import { LoginDto } from '@/user/dto/loginUser.dto';
 import { compare } from 'bcrypt';
+import { UpdateUserDto } from '@/user/dto/updateUser.dto';
 
 @Injectable()
 export class UserService {
@@ -36,6 +37,12 @@ export class UserService {
     const savedUser = await this.userRepository.save(newUser);
 
     return this.generateUserResponse(savedUser);
+  }
+
+  async updateUser(userId: number, updateUserDto: UpdateUserDto) {
+    const user = await this.findById(userId);
+    Object.assign(user, updateUserDto);
+    return await this.userRepository.save(user);
   }
 
   async loginUser(loginUserDto: LoginDto): Promise<UserEntity> {

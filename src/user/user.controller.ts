@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Post,
+  Put,
   Req,
   UseGuards,
   UsePipes,
@@ -15,6 +16,7 @@ import { LoginDto } from '@/user/dto/loginUser.dto';
 import type { AuthRequest } from '@/types/expressRequest.interface';
 import { User } from '@/user/decorators/user.decorators';
 import { AuthGuard } from '@/user/guards/auth.guard';
+import { UpdateUserDto } from '@/user/dto/updateUser.dto';
 
 @Controller()
 export class UserController {
@@ -33,6 +35,16 @@ export class UserController {
   ): Promise<IUserResponse> {
     const user = await this.userService.loginUser(loginUserDto);
     return await this.userService.generateUserResponse(user);
+  }
+
+  @Put('user')
+  @UseGuards(AuthGuard)
+  async updateUser(
+    @User('id') userId: number,
+    @Body('user') updateUserDto: UpdateUserDto,
+  ): Promise<IUserResponse> {
+    const updatedUser = await this.userService.updateUser(userId, updateUserDto);
+    return await this.userService.generateUserResponse(updatedUser);
   }
 
   @Get('user')
