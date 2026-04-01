@@ -4,7 +4,6 @@ import {
   Get,
   Post,
   Put,
-  Req,
   UseGuards,
   UsePipes,
   ValidationPipe,
@@ -13,7 +12,6 @@ import { UserService } from '@/user/user.service';
 import { CreateUserDto } from '@/user/dto/createUser.dto';
 import { IUserResponse } from '@/user/types/userResponse.interface';
 import { LoginDto } from '@/user/dto/loginUser.dto';
-import type { AuthRequest } from '@/types/expressRequest.interface';
 import { User } from '@/user/decorators/user.decorators';
 import { AuthGuard } from '@/user/guards/auth.guard';
 import { UpdateUserDto } from '@/user/dto/updateUser.dto';

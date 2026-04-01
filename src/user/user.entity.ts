@@ -1,5 +1,13 @@
-import { BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import * as bycrypt from 'bcrypt'
+import {
+  BeforeInsert,
+  BeforeUpdate,
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import * as bcrypt from 'bcrypt';
+import { ArticleEntity } from '../article/article.entity';
 @Entity({ name: 'users' })
 export class UserEntity {
   @PrimaryGeneratedColumn('increment')
@@ -20,12 +28,17 @@ export class UserEntity {
   @Column()
   password?: string;
 
+  @OneToMany(() => ArticleEntity, (article) => article.author)
+  articles: ArticleEntity[];
+
   @BeforeInsert()
   @BeforeUpdate()
-  async hashPassword(){
-    if (this.password) {
-        const salt = await bycrypt.genSalt(10);
-        this.password = await bycrypt.hash(this.password, salt);
-    }
+  async hashPassword() {
+    if (!this.password) return;
+
+    if (this.password.startsWith('$2b$')) return;
+
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
   }
 }

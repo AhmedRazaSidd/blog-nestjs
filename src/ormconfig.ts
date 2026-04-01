@@ -10,6 +10,7 @@ const config: PostgresConnectionOptions = {
   database: 'blog',
   entities: [__dirname + '/**/*.entity.{ts,js}'],
   // synchronize: true, // don't use on production!
+  schema: 'public',
   migrationsTableName: 'migrations',
   migrations: [__dirname + '/migrations/**/*.ts'],
 };

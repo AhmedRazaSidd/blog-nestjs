@@ -93,7 +93,6 @@ export class UserService {
     );
 
     const decode = verify(generatedToken, process.env.JWT_SECRET);
-    console.log(decode);
     return generatedToken;
   }
   generateUserResponse(user: UserEntity): IUserResponse {
